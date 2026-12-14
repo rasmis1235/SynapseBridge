@@ -93,10 +93,12 @@ class UEBridgeClient:
         url = f"http://{ep.host}:{ep.port}/synapse/health"
         req = urllib.request.Request(url, method="GET")
         try:
-            with urllib.request.urlopen(req, timeout=2.5) as resp:
+            with urllib.request.urlopen(req, timeout=4.0) as resp:
                 if resp.status == 200:
                     payload = json.loads(resp.read().decode("utf-8"))
                     if isinstance(payload, dict) and payload.get("ok"):
+                        if ep.pid and payload.get("pid") and int(payload["pid"]) != ep.pid:
+                            return None
                         return payload
         except (OSError, urllib.error.URLError, http.client.HTTPException, json.JSONDecodeError, ValueError):
             return None

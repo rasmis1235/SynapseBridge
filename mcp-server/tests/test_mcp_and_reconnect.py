@@ -212,6 +212,37 @@ class TestSynapseUeMcp(unittest.TestCase):
                 srv_ue.shutdown()
                 srv_ue.server_close()
 
+    def test_rejects_stale_pid_endpoint_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp)
+            srv_live, live_port = _start_mock_ue_server("live-tok", proj, pid=4004)
+            try:
+                stale_file = proj / "Saved" / "SynapseBridge" / "stale_ep.json"
+                stale_file.write_text(
+                    json.dumps(
+                        {
+                            "host": "127.0.0.1",
+                            "port": live_port,
+                            "token": "dead-tok",
+                            "pid": 999999,
+                            "project": "DemoUE",
+                            "projectDir": str(proj),
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                client = UEBridgeClient(project_dir=proj, endpoint_file=stale_file, retry_delays=())
+                ep, health = client.discover_endpoint()
+                # Must skip stale_file (pid 999999 != health.pid 4004) and pick live endpoint.json
+                self.assertIsNotNone(ep)
+                self.assertIsNotNone(health)
+                assert ep is not None
+                self.assertEqual(ep.pid, 4004)
+                self.assertEqual(ep.token, "live-tok")
+            finally:
+                srv_live.shutdown()
+                srv_live.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()
