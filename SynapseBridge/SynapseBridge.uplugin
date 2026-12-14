@@ -1,0 +1,29 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "SynapseBridge",
+	"Description": "AI Agent & MCP Editor Bridge with deep Blueprint recursive inspection (including collapsed graphs and macros), AnimGraph & Motion Matching authoring, World/Map editing, Static/Skeletal Mesh inspection, and persistent cross-agent project memory.",
+	"Category": "Editor",
+	"CreatedBy": "Rasmi Ranjan Sahoo",
+	"CreatedByURL": "https://github.com/rasmis1235/SynapseBridge",
+	"DocsURL": "https://github.com/rasmis1235/SynapseBridge#readme",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/rasmis1235/SynapseBridge/issues",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "SynapseBridge",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			]
+		}
+	]
+}

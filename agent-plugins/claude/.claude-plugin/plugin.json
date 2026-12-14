@@ -1,0 +1,10 @@
+{
+  "name": "synapse-bridge",
+  "version": "0.1.0",
+  "description": "UE5 SynapseBridge MCP integration for Claude Code and Claude Desktop with Blueprint deep graph inspection, AnimGraph & Motion Matching authoring, World/Mesh editing, auto-reconnect, and shared project memory.",
+  "author": {
+    "name": "Rasmi Ranjan Sahoo"
+  },
+  "repository": "https://github.com/rasmis1235/SynapseBridge",
+  "license": "MIT"
+}

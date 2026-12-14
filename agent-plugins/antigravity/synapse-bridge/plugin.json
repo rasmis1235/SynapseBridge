@@ -1,0 +1,12 @@
+{
+  "name": "synapse-bridge",
+  "author": {
+    "name": "Rasmi Ranjan Sahoo",
+    "url": "https://github.com/rasmis1235"
+  },
+  "homepage": "https://github.com/rasmis1235/SynapseBridge",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rasmis1235/SynapseBridge"
+  }
+}

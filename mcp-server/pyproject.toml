@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapse-ue-mcp"
+version = "0.1.0"
+description = "Auto-reconnecting MCP server (stdio + Streamable HTTP) and persistent cross-agent memory bridge for Unreal Engine 5 SynapseBridge plugin."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Rasmi Ranjan Sahoo" },
+]
+keywords = [
+    "unreal",
+    "ue5",
+    "mcp",
+    "blueprint",
+    "animation",
+    "motion-matching",
+    "ai-agents",
+    "antigravity",
+    "claude",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/rasmis1235/SynapseBridge"
+Repository = "https://github.com/rasmis1235/SynapseBridge"
+Issues = "https://github.com/rasmis1235/SynapseBridge/issues"
+
+[project.scripts]
+synapse-ue-mcp = "synapse_ue_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
