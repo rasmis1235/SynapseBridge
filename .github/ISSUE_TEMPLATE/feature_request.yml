@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new Unreal Engine RPC tool, MCP capability, or agent integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: What UE5 Editor workflow or MCP tool would you like SynapseBridge to support?
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case
+      description: Which AI agents (Antigravity, Claude, ChatGPT, Cursor) and Unreal subsystems are involved?

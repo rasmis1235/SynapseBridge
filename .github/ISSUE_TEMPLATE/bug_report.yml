@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a bug in SynapseBridge (UE5 C++ plugin) or synapse-ue-mcp (MCP server)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - UE5 Plugin (SynapseBridge C++)
+        - MCP Server (synapse-ue-mcp)
+        - Agent Plugin Config (Antigravity / Claude / ChatGPT / Cursor)
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: ue_version
+    attributes:
+      label: Unreal Engine Version & OS
+      placeholder: e.g. UE 5.7.4 on Windows 11, Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue, expected behavior, and exact error messages.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Start Unreal Editor with SynapseBridge enabled
+        2. Run tool ...
+        3. Observe error ...
+    validations:
+      required: true
